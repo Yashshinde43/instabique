@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrabique | Infrastructure Decisions. Made Intelligent.</title>
+    <meta name="description" content="Next-generation infrastructure consulting. Data-backed feasibility, audits, and verification for confident expansion.">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a', 
+                            dark: '#171717', 
+                            text: '#525252', 
+                            accent: '#2563eb', 
+                            soft: '#f5f5f7', 
+                            surface: '#ffffff',
+                            border: '#e5e5e5', 
+                        }
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 40px -10px rgba(0, 0, 0, 0.04), 0 0 2px 0 rgba(0, 0, 0, 0.02)',
+                        'premium-hover': '0 30px 60px -12px rgba(0, 0, 0, 0.08), 0 0 4px 0 rgba(0, 0, 0, 0.04)',
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'scroll': 'scroll 40s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="page-bg text-brand-text dark:text-gray-200 font-sans antialiased selection:bg-brand-black selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500 glass backdrop-blur-xl border-b border-white/60 bg-white/80 shadow-premium dark:bg-slate-900/80 dark:border-white/10 dark:shadow-none" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center cursor-pointer">
+                    <a href="#" class="flex items-center gap-3 group">
+                         <div class="relative w-10 h-10 overflow-hidden rounded-lg">
+                            <img src="https://placehold.co/160x160/transparent/1e293b?text=IB" alt="Infrabique Logo" class="object-cover w-full h-full scale-110 group-hover:scale-100 transition-transform duration-500">
+                         </div>
+                        <span class="font-display font-bold text-xl tracking-tight text-brand-black dark:text-white">Infrabique</span>
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="hidden md:flex space-x-1 items-center">
+                        <a href="#services" class="px-4 py-2 text-sm font-semibold text-brand-black hover:text-brand-black transition-colors rounded-full hover:bg-black/5 dark:text-white dark:hover:text-white dark:hover:bg-white/10">Services</a>
+                        <a href="#about" class="px-4 py-2 text-sm font-semibold text-brand-black hover:text-brand-black transition-colors rounded-full hover:bg-black/5 dark:text-white dark:hover:text-white dark:hover:bg-white/10">Methodology</a>
+                        <a href="#gallery" class="px-4 py-2 text-sm font-semibold text-brand-black hover:text-brand-black transition-colors rounded-full hover:bg-black/5 dark:text-white dark:hover:text-white dark:hover:bg-white/10">Gallery</a>
+                        <a href="#industries" class="px-4 py-2 text-sm font-semibold text-brand-black hover:text-brand-black transition-colors rounded-full hover:bg-black/5 dark:text-white dark:hover:text-white dark:hover:bg-white/10">Industries</a>
+                        <div class="w-px h-5 bg-brand-border mx-2 dark:bg-white/10"></div>
+                        <a href="#contact" class="ml-2 px-6 py-2.5 text-sm font-semibold text-white bg-brand-black hover:bg-brand-dark transition-all rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                            Get Started
+                        </a>
+                    </div>
+
+                    <button id="theme-toggle" aria-pressed="false" class="p-2.5 rounded-full border border-brand-border/70 bg-white/70 backdrop-blur hover:-translate-y-0.5 transition-all shadow-sm dark:bg-slate-800/80 dark:border-white/10 dark:hover:bg-slate-700">
+                        <div class="flex items-center gap-2 text-brand-black dark:text-gray-100 text-sm font-semibold">
+                            <span id="theme-icon-moon" class="flex items-center gap-1">
+                                <i data-lucide="moon" class="w-4 h-4"></i>
+                            </span>
+                            <span id="theme-icon-sun" class="flex items-center gap-1 hidden">
+                                <i data-lucide="sun" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </button>
+
+                    <div class="md:hidden flex items-center">
+                        <button id="mobile-menu-btn" class="text-brand-black dark:text-gray-100 p-2">
+                            <i data-lucide="menu" class="h-6 w-6"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-brand-border absolute w-full shadow-2xl dark:bg-slate-900 dark:border-white/10">
+            <div class="px-6 pt-4 pb-8 space-y-2">
+                <a href="#services" class="block px-4 py-3 text-base font-semibold text-brand-black hover:bg-brand-soft rounded-lg dark:text-white dark:hover:bg-slate-800">Services</a>
+                <a href="#about" class="block px-4 py-3 text-base font-semibold text-brand-black hover:bg-brand-soft rounded-lg dark:text-white dark:hover:bg-slate-800">Methodology</a>
+                <a href="#gallery" class="block px-4 py-3 text-base font-semibold text-brand-black hover:bg-brand-soft rounded-lg dark:text-white dark:hover:bg-slate-800">Gallery</a>
+                <a href="#contact" class="block mt-6 w-full text-center px-5 py-3.5 text-base font-semibold text-white bg-brand-black rounded-lg">Get Started</a>
+                <button id="theme-toggle-mobile" class="mt-4 w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-brand-border bg-brand-soft text-sm font-semibold text-brand-black hover:bg-white transition-all dark:bg-slate-800 dark:border-white/10 dark:text-gray-100 dark:hover:bg-slate-700">
+                    <i data-lucide="moon" class="w-4 h-4"></i>
+                    <span>Toggle Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Background Gradients -->
+        <div class="absolute top-0 left-0 w-full h-full -z-10">
+            <div class="absolute inset-0 bg-grid opacity-60"></div>
+            <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-50 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
+            <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gray-50 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animation-delay-2000"></div>
+            <div class="absolute -left-24 top-10 w-72 h-72 bg-blue-200/50 rounded-full glow-orb"></div>
+            <div class="absolute right-10 bottom-0 w-64 h-64 bg-purple-200/50 rounded-full glow-orb animation-delay-2000"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="reveal hero-badge mb-8">
+                    <span class="badge-icon">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </span>
+                    <div class="badge-text">
+                        <span class="badge-label">Enterprise Infrastructure</span>
+                        <span class="badge-strong">Intelligence</span>
+                    </div>
+                    <span class="badge-chip">Verified</span>
+                </div>
+                
+                <h1 class="reveal font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-brand-black dark:text-white mb-8 leading-[1.1]">
+                    <span class="hero-line hero-line-1">Infrastructure Decisions.</span> <br>
+                    <span class="hero-line hero-line-2 text-gradient text-gradient-motion">Made Intelligent.</span>
+                </h1>
+                
+                <p class="reveal mt-6 text-lg md:text-xl text-brand-text dark:text-gray-300 font-light max-w-2xl mx-auto leading-relaxed">
+                    We replace assumptions with data. Advanced feasibility studies, technical audits, and verification services for the modern enterprise.
+                </p>
+                
+                <div class="reveal mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#contact" class="group relative px-8 py-4 bg-brand-black text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden">
+                        <span class="relative z-10">Request Consultation</span>
+                        <div class="absolute inset-0 h-full w-full scale-0 rounded-full transition-all duration-300 group-hover:scale-100 group-hover:bg-gray-800/50"></div>
+                    </a>
+                    <a href="#services" class="px-8 py-4 bg-white text-brand-black border border-brand-border rounded-full font-semibold hover:bg-brand-soft transition-all hover:border-gray-300">
+                        Explore Solutions
+                    </a>
+                </div>
+
+                <!-- Hero Metrics -->
+                <div class="reveal mt-12 grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div class="glow-card rounded-2xl bg-white/80 backdrop-blur border border-white/70 p-5 dark:bg-slate-900/70 dark:border-white/10">
+                        <p class="text-xs font-semibold text-brand-text dark:text-gray-400 uppercase tracking-wide">Projects Verified</p>
+                        <p class="mt-2 text-3xl font-bold text-brand-black dark:text-white">180+</p>
+                        <p class="text-xs text-brand-text dark:text-gray-400 mt-1">Enterprise footprints validated end-to-end.</p>
+                    </div>
+                    <div class="glow-card rounded-2xl bg-white/80 backdrop-blur border border-white/70 p-5 dark:bg-slate-900/70 dark:border-white/10">
+                        <p class="text-xs font-semibold text-brand-text dark:text-gray-400 uppercase tracking-wide">Risk Savings</p>
+                        <p class="mt-2 text-3xl font-bold text-brand-black dark:text-white">21%</p>
+                        <p class="text-xs text-brand-text dark:text-gray-400 mt-1">Average CAPEX saved through data-backed audits.</p>
+                    </div>
+                    <div class="glow-card rounded-2xl bg-white/80 backdrop-blur border border-white/70 p-5 dark:bg-slate-900/70 dark:border-white/10">
+                        <p class="text-xs font-semibold text-brand-text dark:text-gray-400 uppercase tracking-wide">Cities Covered</p>
+                        <p class="mt-2 text-3xl font-bold text-brand-black dark:text-white">32</p>
+                        <p class="text-xs text-brand-text dark:text-gray-400 mt-1">On-ground teams ready for rapid deployment.</p>
+                    </div>
+                    <div class="glow-card rounded-2xl bg-white/80 backdrop-blur border border-white/70 p-5 dark:bg-slate-900/70 dark:border-white/10">
+                        <p class="text-xs font-semibold text-brand-text dark:text-gray-400 uppercase tracking-wide">Response SLA</p>
+                        <p class="mt-2 text-3xl font-bold text-brand-black dark:text-white">&lt;24h</p>
+                        <p class="text-xs text-brand-text dark:text-gray-400 mt-1">Discovery to action with executive-ready clarity.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HERO SLIDESHOW -->
+            <div class="reveal mt-20 relative mx-auto max-w-6xl rounded-2xl overflow-hidden shadow-2xl border border-brand-border/50 group h-[500px] md:h-[600px]">
+                
+                <!-- Slider Wrapper -->
+                <div id="hero-slider" class="flex w-full h-full transition-transform duration-700 ease-in-out">
+                    
+                    <!-- Slide 1 -->
+                    <div class="w-full h-full flex-shrink-0 relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" 
+                            alt="Modern skyscraper" class="w-full h-full object-cover">
+                        <div class="absolute bottom-8 left-8 z-20 text-white hidden md:block">
+                            <p class="font-bold text-lg">Urban Commercial Towers</p>
+                            <p class="text-sm opacity-80">Site Feasibility & Planning</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="w-full h-full flex-shrink-0 relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=2069&auto=format&fit=crop" 
+                            alt="Corporate meeting room" class="w-full h-full object-cover">
+                        <div class="absolute bottom-8 left-8 z-20 text-white hidden md:block">
+                            <p class="font-bold text-lg">Corporate Interiors</p>
+                            <p class="text-sm opacity-80">Design Execution Consulting</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="w-full h-full flex-shrink-0 relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?q=80&w=2070&auto=format&fit=crop" 
+                            alt="Infrastructure planning" class="w-full h-full object-cover">
+                        <div class="absolute bottom-8 left-8 z-20 text-white hidden md:block">
+                            <p class="font-bold text-lg">Technical Audits</p>
+                            <p class="text-sm opacity-80">Risk Assessment & Verification</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Controls -->
+                <div class="absolute bottom-6 right-6 z-20 flex gap-2">
+                    <button onclick="prevSlide()" class="p-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full text-white transition-all">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="p-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full text-white transition-all">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-brand-soft dark:bg-slate-950 relative overflow-hidden">
+        <div class="absolute -right-16 -top-10 w-60 h-60 bg-blue-200/40 rounded-full glow-orb"></div>
+        <div class="absolute -left-10 bottom-0 w-52 h-52 bg-emerald-200/40 rounded-full glow-orb"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
+            <div class="mb-20 text-center max-w-3xl mx-auto reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full pill text-sm font-semibold text-brand-black dark:text-white">
+                    <span class="h-2 w-2 rounded-full bg-brand-accent"></span>
+                    <span>Built for decisive leaders</span>
+                </div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-black dark:text-white mt-4 mb-4">Precision Engineering for Business</h2>
+                <p class="text-brand-text text-lg font-light dark:text-gray-300">We strip away the noise to provide clear, actionable infrastructure intelligence.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="group glow-card p-8 rounded-2xl bg-white/80 backdrop-blur border border-white/70 hover:shadow-premium-hover transition-all duration-500 hover:-translate-y-2 reveal dark:bg-slate-900/70 dark:border-white/10">
+                    <div class="h-12 w-12 rounded-xl bg-blue-50 flex items-center justify-center mb-6 group-hover:bg-brand-black transition-colors duration-500 shadow-inner">
+                        <i data-lucide="map" class="h-6 w-6 text-brand-accent group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-brand-black dark:text-white mb-3">Site Feasibility</h3>
+                    <p class="text-sm text-brand-text leading-relaxed dark:text-gray-300">Advanced location analytics and zoning compliance checks before you commit capital.</p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-xs text-brand-text dark:text-gray-200">
+                        <span class="px-3 py-1 rounded-full bg-brand-soft border border-brand-border/70 dark:bg-slate-800 dark:border-white/10">Zoning</span>
+                        <span class="px-3 py-1 rounded-full bg-brand-soft border border-brand-border/70 dark:bg-slate-800 dark:border-white/10">Access</span>
+                        <span class="px-3 py-1 rounded-full bg-brand-soft border border-brand-border/70 dark:bg-slate-800 dark:border-white/10">Utilities</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group glow-card p-8 rounded-2xl bg-white/80 backdrop-blur border border-white/70 hover:shadow-premium-hover transition-all duration-500 hover:-translate-y-2 reveal delay-100 dark:bg-slate-900/70 dark:border-white/10">
+                    <div class="h-12 w-12 rounded-xl bg-orange-50 flex items-center justify-center mb-6 group-hover:bg-brand-black transition-colors duration-500 shadow-inner">
+                        <i data-lucide="activity" class="h-6 w-6 text-orange-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-brand-black dark:text-white mb-3">Technical Audit</h3>
+                    <p class="text-sm text-brand-text leading-relaxed dark:text-gray-300">Deep-dive audits of BOQs, specs, and vendor capabilities to ensure cost efficiency.</p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-xs text-brand-text dark:text-gray-200">
+                        <span class="px-3 py-1 rounded-full bg-brand-soft border border-brand-border/70 dark:bg-slate-800 dark:border-white/10">BOQ</span>
+                        <span class="px-3 py-1 rounded-full bg-brand-soft border border-brand-border/70 dark:bg-slate-800 dark:border-white/10">Specs</span>
+                        <span class="px-3 py-1 rounded-full bg-brand-soft border border-brand-border/70 dark:bg-slate-800 dark:border-white/10">Compliance</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group glow-card p-8 rounded-2xl bg-white/80 backdrop-blur border border-white/70 hover:shadow-premium-hover transition-all duration-500 hover:-translate-y-2 reveal delay-200 dark:bg-slate-900/70 dark:border-white/10">
+                    <div class="h-12 w-12 rounded-xl bg-purple-50 flex items-center justify-center mb-6 group-hover:bg-brand-black transition-colors duration-500 shadow-inner">
+                        <i data-lucide="shield-check" class="h-6 w-6 text-purple-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-brand-black dark:text-white mb-3">Verification (BGV)</h3>
+                    <p class="text-sm text-brand-text leading-relaxed dark:text-gray-300">Comprehensive background checks on contractors to eliminate operational risk.</p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-xs text-brand-text dark:text-gray-200">
+                        <span class="px-3 py-1 rounded-full bg-brand-soft border border-brand-border/70 dark:bg-slate-800 dark:border-white/10">Due diligence</span>
+                        <span class="px-3 py-1 rounded-full bg-brand-soft border border-brand-border/70 dark:bg-slate-800 dark:border-white/10">KYC</span>
+                        <span class="px-3 py-1 rounded-full bg-brand-soft border border-brand-border/70 dark:bg-slate-800 dark:border-white/10">Integrity</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group glow-card p-8 rounded-2xl bg-white/80 backdrop-blur border border-white/70 hover:shadow-premium-hover transition-all duration-500 hover:-translate-y-2 reveal delay-300 dark:bg-slate-900/70 dark:border-white/10">
+                    <div class="h-12 w-12 rounded-xl bg-green-50 flex items-center justify-center mb-6 group-hover:bg-brand-black transition-colors duration-500 shadow-inner">
+                        <i data-lucide="pen-tool" class="h-6 w-6 text-green-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-brand-black dark:text-white mb-3">Design Consulting</h3>
+                    <p class="text-sm text-brand-text leading-relaxed dark:text-gray-300">Strategic oversight of interior design execution to match operational intent.</p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-xs text-brand-text dark:text-gray-200">
+                        <span class="px-3 py-1 rounded-full bg-brand-soft border border-brand-border/70 dark:bg-slate-800 dark:border-white/10">Experience</span>
+                        <span class="px-3 py-1 rounded-full bg-brand-soft border border-brand-border/70 dark:bg-slate-800 dark:border-white/10">Efficiency</span>
+                        <span class="px-3 py-1 rounded-full bg-brand-soft border border-brand-border/70 dark:bg-slate-800 dark:border-white/10">Culture</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sliding Gallery (Infinite Scroll) -->
+    <section id="gallery" class="py-12 bg-white border-t border-brand-border overflow-hidden dark:bg-slate-900 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-8">
+            <p class="text-xs font-bold uppercase tracking-widest text-brand-text dark:text-gray-300">Featured Environments</p>
+        </div>
+        
+        <!-- Scrolling Container -->
+        <div class="marquee flex overflow-hidden relative">
+             <!-- First Loop -->
+            <div class="marquee-track flex animate-scroll gap-6 px-3">
+                <div class="relative w-[300px] md:w-[400px] aspect-video rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1931&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="Construction Site">
+                    <div class="absolute bottom-2 left-2 bg-white/90 dark:bg-slate-900/90 px-2 py-1 rounded text-xs font-bold dark:text-white">Industrial</div>
+                </div>
+                <div class="relative w-[300px] md:w-[400px] aspect-video rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="Office Interior">
+                    <div class="absolute bottom-2 left-2 bg-white/90 dark:bg-slate-900/90 px-2 py-1 rounded text-xs font-bold dark:text-white">Corporate</div>
+                </div>
+                <div class="relative w-[300px] md:w-[400px] aspect-video rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="Warehouse">
+                    <div class="absolute bottom-2 left-2 bg-white/90 dark:bg-slate-900/90 px-2 py-1 rounded text-xs font-bold dark:text-white">Logistics</div>
+                </div>
+                <div class="relative w-[300px] md:w-[400px] aspect-video rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="Modern Hallway">
+                    <div class="absolute bottom-2 left-2 bg-white/90 dark:bg-slate-900/90 px-2 py-1 rounded text-xs font-bold dark:text-white">Commercial</div>
+                </div>
+                 <div class="relative w-[300px] md:w-[400px] aspect-video rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="Meeting">
+                    <div class="absolute bottom-2 left-2 bg-white/90 dark:bg-slate-900/90 px-2 py-1 rounded text-xs font-bold dark:text-white">Consulting</div>
+                </div>
+            </div>
+
+            <!-- Second Loop (Duplicate for infinite effect) -->
+            <div class="marquee-track flex animate-scroll gap-6 px-3" aria-hidden="true">
+                <div class="relative w-[300px] md:w-[400px] aspect-video rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1931&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="Construction Site">
+                    <div class="absolute bottom-2 left-2 bg-white/90 dark:bg-slate-900/90 px-2 py-1 rounded text-xs font-bold dark:text-white">Industrial</div>
+                </div>
+                <div class="relative w-[300px] md:w-[400px] aspect-video rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="Office Interior">
+                    <div class="absolute bottom-2 left-2 bg-white/90 dark:bg-slate-900/90 px-2 py-1 rounded text-xs font-bold dark:text-white">Corporate</div>
+                </div>
+                <div class="relative w-[300px] md:w-[400px] aspect-video rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="Warehouse">
+                    <div class="absolute bottom-2 left-2 bg-white/90 dark:bg-slate-900/90 px-2 py-1 rounded text-xs font-bold dark:text-white">Logistics</div>
+                </div>
+                <div class="relative w-[300px] md:w-[400px] aspect-video rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="Modern Hallway">
+                    <div class="absolute bottom-2 left-2 bg-white/90 dark:bg-slate-900/90 px-2 py-1 rounded text-xs font-bold dark:text-white">Commercial</div>
+                </div>
+                 <div class="relative w-[300px] md:w-[400px] aspect-video rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="Meeting">
+                    <div class="absolute bottom-2 left-2 bg-white/90 dark:bg-slate-900/90 px-2 py-1 rounded text-xs font-bold dark:text-white">Consulting</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us (Split Layout) -->
+    <section id="about" class="py-24 bg-white overflow-hidden dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                
+                <!-- Content -->
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 mb-6">
+                        <span class="h-px w-8 bg-brand-black dark:bg-white"></span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-text dark:text-gray-300">The Infrabique Standard</span>
+                    </div>
+                    <h2 class="font-display text-4xl lg:text-5xl font-bold text-brand-black dark:text-white mb-8 leading-tight">
+                        We don't guess.<br>
+                        We verify.
+                    </h2>
+                    <p class="text-lg text-brand-text dark:text-gray-300 mb-10 font-light leading-relaxed">
+                        Traditional consulting relies on surface-level observation. We deploy a rigorous, data-first methodology that uncovers the hidden risks in your expansion plans.
+                    </p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-8 h-8 rounded-full bg-brand-soft flex items-center justify-center text-brand-black font-bold text-xs border border-brand-border dark:bg-slate-800 dark:text-white dark:border-white/10">01</div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-black dark:text-white">Objective Intelligence</h4>
+                                <p class="text-sm text-brand-text dark:text-gray-300 mt-1">Independent assessments free from vendor bias.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-8 h-8 rounded-full bg-brand-soft flex items-center justify-center text-brand-black font-bold text-xs border border-brand-border dark:bg-slate-800 dark:text-white dark:border-white/10">02</div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-black dark:text-white">On-Ground Reality</h4>
+                                <p class="text-sm text-brand-text dark:text-gray-300 mt-1">We inspect the physical site, not just the paperwork.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-8 h-8 rounded-full bg-brand-soft flex items-center justify-center text-brand-black font-bold text-xs border border-brand-border dark:bg-slate-800 dark:text-white dark:border-white/10">03</div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-black dark:text-white">Risk Elimination</h4>
+                                <p class="text-sm text-brand-text dark:text-gray-300 mt-1">Proactive identification of compliance and commercial pitfalls.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual -->
+                <div class="relative reveal delay-200">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl aspect-[4/5] relative bg-gray-100">
+                         <div class="absolute inset-0 bg-black/10 z-10"></div>
+                        
+                        <!-- Slide 1: Site SDR -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1581094794329-cd282adaf080?q=80&w=2070&auto=format&fit=crop" 
+                            alt="Site Feasibility SDR" 
+                            class="about-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100"
+                            data-caption="Site Feasibility (SDR)"
+                        >
+                        
+                        <!-- Slide 2: Technical Audit -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop" 
+                            alt="Technical Audit" 
+                            class="about-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0"
+                            data-caption="Technical & Commercial Audit"
+                        >
+
+                        <!-- Slide 3: BGV -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop" 
+                            alt="Background Verification" 
+                            class="about-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0"
+                            data-caption="Background Verification (BGV)"
+                        >
+
+                        <!-- Slide 4: Interior Design -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop" 
+                            alt="Interior Design" 
+                            class="about-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0"
+                            data-caption="Interior Design & Execution"
+                        >
+
+                        <!-- Floating Glass Element (Dynamic Caption) -->
+                        <div class="absolute bottom-8 left-8 right-8 glass p-6 rounded-xl z-20 transition-all duration-300">
+                            <div class="flex items-center gap-4">
+                                <div class="p-3 bg-brand-black rounded-lg text-white">
+                                    <i data-lucide="layers" class="h-5 w-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-brand-text uppercase font-semibold">Service Focus</p>
+                                    <p id="about-slide-title" class="text-xl font-bold text-brand-black transition-opacity duration-300">Site Feasibility (SDR)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries (Modern Grid) -->
+    <section id="industries" class="py-24 bg-brand-soft dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div>
+                    <h2 class="font-display text-3xl font-bold text-brand-black dark:text-white">Industries</h2>
+                    <p class="mt-2 text-brand-text dark:text-gray-300">Built for high-scale operations.</p>
+                </div>
+                <a href="#contact" class="hidden md:flex items-center text-sm font-semibold text-brand-black hover:text-brand-accent transition-colors dark:text-gray-100 dark:hover:text-brand-accent">
+                    View Case Studies <i data-lucide="arrow-right" class="ml-2 h-4 w-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Industry 1 -->
+                <div class="group relative aspect-square rounded-2xl overflow-hidden bg-white reveal">
+                    <div class="absolute inset-0 bg-brand-black/5 group-hover:bg-brand-black/0 transition-colors z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Retail Store">
+                    <div class="absolute bottom-0 left-0 p-6 z-20">
+                        <p class="text-brand-black font-bold text-lg bg-white/90 backdrop-blur-sm px-3 py-1 rounded-md inline-block">Retail</p>
+                    </div>
+                </div>
+
+                <!-- Industry 2 -->
+                <div class="group relative aspect-square rounded-2xl overflow-hidden bg-white reveal delay-100">
+                    <div class="absolute inset-0 bg-brand-black/5 group-hover:bg-brand-black/0 transition-colors z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Corporate Office">
+                    <div class="absolute bottom-0 left-0 p-6 z-20">
+                        <p class="text-brand-black font-bold text-lg bg-white/90 backdrop-blur-sm px-3 py-1 rounded-md inline-block">Corporate</p>
+                    </div>
+                </div>
+
+                <!-- Industry 3 -->
+                <div class="group relative aspect-square rounded-2xl overflow-hidden bg-white reveal delay-200">
+                    <div class="absolute inset-0 bg-brand-black/5 group-hover:bg-brand-black/0 transition-colors z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Warehouse">
+                    <div class="absolute bottom-0 left-0 p-6 z-20">
+                        <p class="text-brand-black font-bold text-lg bg-white/90 backdrop-blur-sm px-3 py-1 rounded-md inline-block">Logistics</p>
+                    </div>
+                </div>
+
+                <!-- Industry 4 -->
+                <div class="group relative aspect-square rounded-2xl overflow-hidden bg-white reveal delay-300">
+                    <div class="absolute inset-0 bg-brand-black/5 group-hover:bg-brand-black/0 transition-colors z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Restaurant">
+                    <div class="absolute bottom-0 left-0 p-6 z-20">
+                        <p class="text-brand-black font-bold text-lg bg-white/90 backdrop-blur-sm px-3 py-1 rounded-md inline-block">Hospitality</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white relative overflow-hidden dark:bg-slate-950">
+        <div class="absolute -left-16 top-12 w-60 h-60 bg-blue-200/40 rounded-full glow-orb"></div>
+        <div class="absolute right-0 bottom-0 w-72 h-72 bg-purple-200/30 rounded-full glow-orb"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
+            <div class="max-w-3xl mx-auto text-center mb-12 reveal">
+                <h2 class="font-display text-4xl font-bold text-brand-black dark:text-white mb-4">Start your project.</h2>
+                <p class="text-lg text-brand-text font-light dark:text-gray-300">Enter your details below. Our team will analyze your requirements and respond within 24 hours.</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto bg-white/85 backdrop-blur glow-card rounded-3xl p-8 md:p-12 shadow-premium border border-white/70 reveal delay-100 dark:bg-slate-900/80 dark:border-white/10">
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('Thank you for contacting Infrabique.');">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-wider text-brand-text pl-1">Name</label>
+                            <input type="text" placeholder="John Doe" class="w-full px-4 py-3 bg-brand-soft border border-transparent rounded-lg focus:bg-white focus:border-brand-black focus:ring-0 transition-all outline-none text-brand-dark dark:bg-slate-800 dark:text-gray-100 dark:focus:bg-slate-900 dark:focus:border-white/20">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-wider text-brand-text pl-1">Work Email</label>
+                            <input type="email" placeholder="john@company.com" class="w-full px-4 py-3 bg-brand-soft border border-transparent rounded-lg focus:bg-white focus:border-brand-black focus:ring-0 transition-all outline-none text-brand-dark dark:bg-slate-800 dark:text-gray-100 dark:focus:bg-slate-900 dark:focus:border-white/20">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-wider text-brand-text pl-1">Requirement</label>
+                        <select class="w-full px-4 py-3 bg-brand-soft border border-transparent rounded-lg focus:bg-white focus:border-brand-black focus:ring-0 transition-all outline-none text-brand-dark cursor-pointer appearance-none dark:bg-slate-800 dark:text-gray-100 dark:focus:bg-slate-900 dark:focus:border-white/20">
+                            <option>Site Feasibility Study</option>
+                            <option>Technical Audit</option>
+                            <option>Background Verification</option>
+                            <option>Interior Consulting</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-wider text-brand-text pl-1">Message</label>
+                        <textarea rows="4" placeholder="Tell us about your project scale and location..." class="w-full px-4 py-3 bg-brand-soft border border-transparent rounded-lg focus:bg-white focus:border-brand-black focus:ring-0 transition-all outline-none text-brand-dark resize-none dark:bg-slate-800 dark:text-gray-100 dark:focus:bg-slate-900 dark:focus:border-white/20"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-brand-black text-white font-bold rounded-lg shadow-lg hover:bg-gray-800 transition-all hover:scale-[1.01]">
+                        Submit Inquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-brand-border py-12 dark:bg-slate-950 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            
+            <div class="flex items-center gap-3 opacity-80 grayscale hover:grayscale-0 transition-all duration-500">
+                <img src="https://placehold.co/160x160/transparent/1e293b?text=IB" alt="Infrabique Logo" class="h-8 w-8 object-contain">
+                <span class="font-display font-bold text-lg tracking-tight text-brand-black dark:text-white">Infrabique</span>
+            </div>
+
+            <p class="text-sm text-brand-text font-light flex flex-wrap justify-center md:justify-start items-center gap-1 dark:text-gray-400">
+                <span>&copy; 2026 Infrabique.</span>
+                <span class="mx-2 text-brand-border">|</span>
+                <a href="#" class="hover:text-brand-black transition-colors dark:hover:text-white">Careers</a>
+                <span class="mx-2 text-brand-border">|</span>
+                <span>All rights reserved.</span>
+            </p>
+
+            <div class="flex gap-6">
+                <a href="#" class="text-brand-text hover:text-brand-black transition-colors dark:text-gray-300 dark:hover:text-white"><i data-lucide="linkedin" class="h-5 w-5"></i></a>
+                <a href="#" class="text-brand-text hover:text-brand-black transition-colors dark:text-gray-300 dark:hover:text-white"><i data-lucide="twitter" class="h-5 w-5"></i></a>
+                <a href="#" class="text-brand-text hover:text-brand-black transition-colors dark:text-gray-300 dark:hover:text-white"><i data-lucide="instagram" class="h-5 w-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <!-- Chat Button -->
+        <button id="chat-toggle" class="w-14 h-14 bg-brand-black text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform duration-300">
+            <i data-lucide="message-square" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Chat Window (Hidden by default) -->
+        <div id="chat-window" class="hidden absolute bottom-20 right-0 w-80 md:w-96 bg-white rounded-2xl shadow-2xl border border-brand-border overflow-hidden transition-all duration-300 origin-bottom-right scale-95 opacity-0">
+            <!-- Header -->
+            <div class="bg-brand-black p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center relative">
+                        <i data-lucide="bot" class="text-white w-6 h-6"></i>
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-brand-black rounded-full"></span>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold text-sm">Jack</h4>
+                        <p class="text-xs text-gray-400">AI Support • Worldwide 🌐</p>
+                    </div>
+                </div>
+                <button id="chat-close" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            
+            <!-- Body -->
+            <div class="h-80 bg-brand-soft p-4 overflow-y-auto space-y-4">
+                <!-- Bot Message -->
+                <div class="flex items-start gap-2">
+                    <div class="w-8 h-8 rounded-full bg-brand-black flex-shrink-0 flex items-center justify-center">
+                        <i data-lucide="bot" class="text-white w-4 h-4"></i>
+                    </div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-brand-text border border-brand-border">
+                        Hello! I'm Jack. How can I assist you with your infrastructure needs today?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input -->
+            <div class="p-3 bg-white border-t border-brand-border">
+                <form onsubmit="event.preventDefault();" class="flex gap-2">
+                    <input type="text" placeholder="Type a message..." class="flex-1 bg-brand-soft border-transparent focus:border-brand-border focus:bg-white rounded-lg text-sm px-3 py-2 outline-none transition-colors">
+                    <button type="submit" class="p-2 bg-brand-black text-white rounded-lg hover:bg-gray-800 transition-colors">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/main.js"></script>
+</body>
+</html>
